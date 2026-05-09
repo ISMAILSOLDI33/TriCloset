@@ -1,0 +1,94 @@
+<div class="app-layout">
+  <app-header></app-header>
+  <div class="main-content">
+    <div *ngIf="loading" class="loading-overlay"><div class="spinner"></div></div>
+
+    <div *ngIf="product && !loading">
+      <button (click)="router.navigate(['/catalog'])" style="background:none; border:none; cursor:pointer; color:#4b632e; font-weight:600; margin-bottom:20px; display:flex; align-items:center; gap:4px;">
+        <span class="material-symbols-outlined">arrow_back</span> Back to Catalog
+      </button>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:40px;">
+        <div>
+          <img [src]="product.imageUrl || 'https://via.placeholder.com/500x400'" [alt]="product.name"
+            style="width:100%; border-radius:16px; object-fit:cover; max-height:400px;">
+        </div>
+        <div>
+          <span style="font-size:12px; background:#f0f0e8; padding:4px 12px; border-radius:10px; color:#666;">{{ product.category?.name }}</span>
+          <h1 style="font-size:28px; font-weight:700; margin:12px 0 8px;">{{ product.name }}</h1>
+          <p style="color:#666; font-size:13px; margin-bottom:12px;">Ref: {{ product.reference }}</p>
+          <p style="color:#444; line-height:1.7; margin-bottom:20px;">{{ product.description }}</p>
+
+          <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+            <span style="font-size:36px; font-weight:700; color:#4b632e;">${{ product.price | number:'1.2-2' }}</span>
+            <span [ngClass]="getStockBadge(product.stock).class">{{ getStockBadge(product.stock).label }}</span>
+          </div>
+          <p style="font-size:13px; color:#666; margin-bottom:20px;">{{ product.stock }} units available</p>
+
+          <div *ngIf="product.stock > 0" style="display:flex; align-items:center; gap:16px; margin-bottom:24px;">
+            <label style="font-weight:600; font-size:14px;">Quantity:</label>
+            <div style="display:flex; align-items:center; gap:0; border:1px solid #ddd; border-radius:8px; overflow:hidden;">
+              <button (click)="decrementQuantity()" style="padding:8px 14px; border:none; background:#f5f5ed; cursor:pointer; font-size:16px;">−</button>
+              <span style="padding:8px 20px; font-weight:600;">{{ quantity }}</span>
+              <button (click)="incrementQuantity()" style="padding:8px 14px; border:none; background:#f5f5ed; cursor:pointer; font-size:16px;">+</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn-primary-custom" (click)="addToCart()" [disabled]="product.stock === 0" style="flex:1; min-width:140px;">
+              <span class="material-symbols-outlined" style="font-size:18px; vertical-align:middle;">add_shopping_cart</span>
+              {{ product.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+            </button>
+            <button *ngIf="isAdmin" class="btn-outline-custom" (click)="router.navigate(['/admin/products'])">
+              <span class="material-symbols-outlined" style="font-size:18px; vertical-align:middle;">edit</span> Edit
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="card" style="padding:28px;">
+        <h2 style="font-size:20px; font-weight:700; margin-bottom:24px;">Reviews ({{ reviews.length }})</h2>
+
+        <!-- Write review -->
+        <div *ngIf="isLoggedIn" style="background:#f5f5ed; border-radius:12px; padding:20px; margin-bottom:28px;">
+          <h3 style="font-size:16px; font-weight:600; margin-bottom:16px;">Write a Review</h3>
+          <div style="margin-bottom:12px;">
+            <label class="form-label-custom">Rating</label>
+            <div style="display:flex; gap:8px;">
+              <span *ngFor="let s of [1,2,3,4,5]" (click)="reviewForm.rating = s" class="material-symbols-outlined"
+                style="font-size:28px; cursor:pointer;" [style.color]="s <= reviewForm.rating ? '#f59e0b' : '#d1d5db'">
+                star
+              </span>
+            </div>
+          </div>
+          <div style="margin-bottom:16px;">
+            <label class="form-label-custom">Comment</label>
+            <textarea class="form-control-custom" [(ngModel)]="reviewForm.comment" rows="3" placeholder="Share your experience..."></textarea>
+          </div>
+          <button class="btn-primary-custom" (click)="submitReview()" [disabled]="submittingReview">
+            {{ submittingReview ? 'Submitting...' : 'Submit Review' }}
+          </button>
+        </div>
+
+        <!-- Review list -->
+        <div *ngIf="reviews.length === 0" style="text-align:center; padding:40px; color:#666;">
+          No reviews yet. Be the first!
+        </div>
+        <div *ngFor="let review of reviews" style="border-bottom:1px solid #f0f0e8; padding:16px 0;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <div>
+              <span style="font-weight:600;">{{ review.authorName }}</span>
+              <div style="display:flex; gap:2px; margin-top:4px;">
+                <span *ngFor="let s of stars(review.rating)" class="material-symbols-outlined" style="font-size:16px; color:#f59e0b;">star</span>
+                <span *ngFor="let s of emptyStars(review.rating)" class="material-symbols-outlined" style="font-size:16px; color:#d1d5db;">star</span>
+              </div>
+            </div>
+            <span style="font-size:12px; color:#666;">{{ review.date | date:'mediumDate' }}</span>
+          </div>
+          <p style="color:#444; font-size:14px;">{{ review.comment }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

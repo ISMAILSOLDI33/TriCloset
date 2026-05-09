@@ -1,0 +1,52 @@
+<div class="app-layout">
+  <app-header></app-header>
+  <div class="main-content">
+    <h1 style="font-size:24px; font-weight:700; margin-bottom:24px;">Admin Dashboard</h1>
+
+    <!-- Stats -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:16px; margin-bottom:32px;">
+      <div class="stat-card">
+        <span class="material-symbols-outlined" style="color:#4b632e; font-size:28px;">attach_money</span>
+        <div class="stat-value">${{ totalSales | number:'1.2-2' }}</div>
+        <div class="stat-label">Total Sales</div>
+      </div>
+      <div class="stat-card">
+        <span class="material-symbols-outlined" style="color:#515f74; font-size:28px;">receipt_long</span>
+        <div class="stat-value">{{ orders.length }}</div>
+        <div class="stat-label">Total Orders</div>
+      </div>
+      <div class="stat-card">
+        <span class="material-symbols-outlined" style="color:#515f74; font-size:28px;">inventory_2</span>
+        <div class="stat-value">{{ products.length }}</div>
+        <div class="stat-label">Total Products</div>
+      </div>
+      <div class="stat-card">
+        <span class="material-symbols-outlined" style="color:#ba1a1a; font-size:28px;">warning</span>
+        <div class="stat-value" style="color:#ba1a1a;">{{ lowStock }}</div>
+        <div class="stat-label">Low Stock Items</div>
+      </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="card" style="overflow:hidden;">
+      <div style="padding:20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0e8;">
+        <h2 style="font-size:18px; font-weight:700;">Recent Orders</h2>
+        <a routerLink="/admin/orders" style="color:#4b632e; font-size:13px; font-weight:600;">View All →</a>
+      </div>
+      <div *ngIf="loading" class="loading-overlay"><div class="spinner"></div></div>
+      <div style="overflow-x:auto;">
+        <table class="table-custom" *ngIf="!loading">
+          <thead><tr><th>Order ID</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let order of orders.slice(0, 5)">
+              <td style="font-weight:600;">#{{ order.id }}</td>
+              <td style="font-weight:600; color:#4b632e;">${{ order.totalAmount | number:'1.2-2' }}</td>
+              <td><span [ngClass]="getStatusClass(order.status)">{{ order.status }}</span></td>
+              <td>{{ order.orderDate | date:'shortDate' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+# Backend 
+backend/target/ 
+backend/*.log 
+backend/.idea/ 
+ 
+# Frontend 
+frontend/node_modules/ 
+frontend/.angular/ 
+frontend/dist/ 
+frontend/*.log 
+ 
+# OS files 
+.DS_Store 
+Thumbs.db 

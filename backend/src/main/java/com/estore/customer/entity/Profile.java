@@ -1,0 +1,24 @@
+package com.estore.customer.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "profiles")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Profile {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String phone;
+    private String address;
+    private String city;
+    private String country;
+
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+}

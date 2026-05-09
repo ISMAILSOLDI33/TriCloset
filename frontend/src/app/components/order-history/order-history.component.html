@@ -1,0 +1,49 @@
+<div class="app-layout">
+  <app-header></app-header>
+  <div class="main-content">
+    <h1 style="font-size:24px; font-weight:700; margin-bottom:24px;">My Orders</h1>
+
+    <div *ngIf="loading" class="loading-overlay"><div class="spinner"></div></div>
+
+    <div *ngIf="!loading && orders.length === 0" style="text-align:center; padding:80px; color:#666;">
+      <span class="material-symbols-outlined" style="font-size:64px; display:block; margin-bottom:16px; color:#ccc;">receipt_long</span>
+      <h2>No orders yet</h2>
+      <button class="btn-primary-custom" routerLink="/catalog" style="margin-top:16px;">Start Shopping</button>
+    </div>
+
+    <div *ngFor="let order of orders" class="card" style="margin-bottom:16px; overflow:hidden;">
+      <div (click)="toggleExpand(order.id)" style="padding:20px; display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+        <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:12px; color:#666;">Order #</div>
+            <div style="font-weight:700;">#{{ order.id }}</div>
+          </div>
+          <div>
+            <div style="font-size:12px; color:#666;">Date</div>
+            <div style="font-weight:600;">{{ order.orderDate | date:'mediumDate' }}</div>
+          </div>
+          <div>
+            <div style="font-size:12px; color:#666;">Total</div>
+            <div style="font-weight:700; color:#4b632e;">${{ order.totalAmount | number:'1.2-2' }}</div>
+          </div>
+          <span [ngClass]="getStatusClass(order.status)">{{ order.status }}</span>
+        </div>
+        <span class="material-symbols-outlined">{{ expandedOrder === order.id ? 'expand_less' : 'expand_more' }}</span>
+      </div>
+
+      <div *ngIf="expandedOrder === order.id" style="border-top:1px solid #f0f0e8; padding:20px;">
+        <table class="table-custom">
+          <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of order.items">
+              <td>{{ item.product?.name }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>${{ item.unitPrice | number:'1.2-2' }}</td>
+              <td style="font-weight:600;">${{ (item.unitPrice * item.quantity) | number:'1.2-2' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

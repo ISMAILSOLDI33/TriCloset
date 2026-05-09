@@ -1,0 +1,101 @@
+<div class="app-layout">
+  <app-header></app-header>
+  <div class="main-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <h1 style="font-size:24px; font-weight:700;">Manage Products</h1>
+      <button class="btn-primary-custom" (click)="openCreate()">
+        <span class="material-symbols-outlined" style="font-size:18px; vertical-align:middle;">add</span> Add Product
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading-overlay"><div class="spinner"></div></div>
+
+    <div class="card" style="overflow:hidden;" *ngIf="!loading">
+      <div style="overflow-x:auto;">
+        <table class="table-custom">
+          <thead><tr><th>Product</th><th>Ref</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let product of products">
+              <td>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img [src]="product.imageUrl" style="width:40px; height:40px; border-radius:6px; object-fit:cover;">
+                  <span style="font-weight:600;">{{ product.name }}</span>
+                </div>
+              </td>
+              <td style="color:#666; font-size:12px;">{{ product.reference }}</td>
+              <td>{{ product.category?.name }}</td>
+              <td style="font-weight:600; color:#4b632e;">${{ product.price | number:'1.2-2' }}</td>
+              <td>
+                <span [ngClass]="product.stock < 10 ? 'badge-low-stock' : 'badge-in-stock'">{{ product.stock }}</span>
+              </td>
+              <td>
+                <div style="display:flex; gap:8px;">
+                  <button (click)="openEdit(product)" style="background:none; border:1px solid #ddd; border-radius:6px; padding:6px 10px; cursor:pointer; color:#515f74;">
+                    <span class="material-symbols-outlined" style="font-size:16px;">edit</span>
+                  </button>
+                  <button (click)="delete(product.id)" style="background:none; border:1px solid #f8d7da; border-radius:6px; padding:6px 10px; cursor:pointer; color:#ba1a1a;">
+                    <span class="material-symbols-outlined" style="font-size:16px;">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" *ngIf="showModal" (click)="showModal = false">
+      <div class="modal-box" (click)="$event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+          <h2 style="font-size:20px; font-weight:700;">{{ editingProduct ? 'Edit Product' : 'Add Product' }}</h2>
+          <button (click)="showModal = false" style="background:none; border:none; cursor:pointer; font-size:20px;">✕</button>
+        </div>
+
+        <div style="display:grid; gap:16px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div>
+              <label class="form-label-custom">Name *</label>
+              <input class="form-control-custom" [(ngModel)]="form.name" placeholder="Product name">
+            </div>
+            <div>
+              <label class="form-label-custom">Reference</label>
+              <input class="form-control-custom" [(ngModel)]="form.reference" placeholder="REF-001">
+            </div>
+          </div>
+          <div>
+            <label class="form-label-custom">Description</label>
+            <textarea class="form-control-custom" [(ngModel)]="form.description" rows="2" placeholder="Product description"></textarea>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+            <div>
+              <label class="form-label-custom">Price *</label>
+              <input class="form-control-custom" type="number" [(ngModel)]="form.price" placeholder="0.00">
+            </div>
+            <div>
+              <label class="form-label-custom">Stock</label>
+              <input class="form-control-custom" type="number" [(ngModel)]="form.stock" placeholder="0">
+            </div>
+            <div>
+              <label class="form-label-custom">Category</label>
+              <select class="form-control-custom" [(ngModel)]="form.category.id">
+                <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="form-label-custom">Image URL</label>
+            <input class="form-control-custom" [(ngModel)]="form.imageUrl" placeholder="https://...">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:24px; justify-content:flex-end;">
+          <button class="btn-outline-custom" (click)="showModal = false">Cancel</button>
+          <button class="btn-primary-custom" (click)="save()" [disabled]="saving">
+            {{ saving ? 'Saving...' : (editingProduct ? 'Update' : 'Create') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

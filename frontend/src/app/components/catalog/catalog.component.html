@@ -1,0 +1,63 @@
+<div class="app-layout">
+  <app-header></app-header>
+  <div class="main-content">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:gap;">
+      <h1 style="font-size:24px; font-weight:700;">Product Catalog</h1>
+      <button *ngIf="isAdmin" class="btn-primary-custom" routerLink="/admin/products">
+        <span class="material-symbols-outlined" style="font-size:18px; vertical-align:middle;">add</span>
+        Add Product
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box" style="margin-bottom:16px; max-width:400px;">
+      <span class="material-symbols-outlined" style="color:#666;">search</span>
+      <input [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Search products...">
+    </div>
+
+    <!-- Category Filters -->
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;">
+      <button class="filter-chip" [class.active]="activeCategory===0" (click)="filterByCategory(0)">All</button>
+      <button class="filter-chip" *ngFor="let cat of categories" [class.active]="activeCategory===cat.id" (click)="filterByCategory(cat.id)">
+        {{ cat.name }}
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Loading products...</p>
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="!loading && filtered.length === 0" style="text-align:center; padding:60px; color:#666;">
+      <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">shopping_bag</span>
+      No products found
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" *ngIf="!loading && filtered.length > 0">
+      <div class="card card-hover product-card" *ngFor="let product of filtered" (click)="router.navigate(['/product', product.id])">
+        <img [src]="product.imageUrl || 'https://via.placeholder.com/300x220?text=' + product.name" [alt]="product.name">
+        <div class="card-body">
+          <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:8px;">
+            <span style="font-size:11px; color:#666; background:#f0f0e8; padding:2px 8px; border-radius:10px;">{{ product.category?.name }}</span>
+            <span [ngClass]="getStockBadge(product.stock).class">{{ getStockBadge(product.stock).label }}</span>
+          </div>
+          <h3 style="font-size:15px; font-weight:600; margin-bottom:6px; line-height:1.3;">{{ product.name }}</h3>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+            <span style="font-size:20px; font-weight:700; color:#4b632e;">${{ product.price | number:'1.2-2' }}</span>
+            <div style="display:flex; gap:8px;" *ngIf="isAdmin" (click)="$event.stopPropagation()">
+              <button (click)="router.navigate(['/admin/products'])" style="background:none; border:none; cursor:pointer; color:#515f74;">
+                <span class="material-symbols-outlined">edit</span>
+              </button>
+              <button (click)="deleteProduct(product.id, $event)" style="background:none; border:none; cursor:pointer; color:#ba1a1a;">
+                <span class="material-symbols-outlined">delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

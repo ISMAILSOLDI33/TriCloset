@@ -1,0 +1,77 @@
+<div class="app-layout">
+  <app-header></app-header>
+  <div class="main-content">
+    <h1 style="font-size:24px; font-weight:700; margin-bottom:24px;">Shopping Cart</h1>
+
+    <div *ngIf="loading" class="loading-overlay"><div class="spinner"></div></div>
+
+    <div *ngIf="!loading && cart?.items?.length === 0" style="text-align:center; padding:80px; color:#666;">
+      <span class="material-symbols-outlined" style="font-size:64px; display:block; margin-bottom:16px; color:#ccc;">shopping_cart</span>
+      <h2 style="font-size:20px; margin-bottom:8px;">Your cart is empty</h2>
+      <button class="btn-primary-custom" routerLink="/catalog" style="margin-top:16px;">Browse Products</button>
+    </div>
+
+    <div *ngIf="!loading && cart?.items?.length" style="display:grid; grid-template-columns:1fr 320px; gap:24px; align-items:start;">
+      <div class="card" style="overflow:hidden;">
+        <table class="table-custom" style="width:100%;">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of cart!.items">
+              <td>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img [src]="item.product.imageUrl" style="width:50px; height:50px; object-fit:cover; border-radius:8px;">
+                  <div>
+                    <div style="font-weight:600; font-size:14px;">{{ item.product.name }}</div>
+                    <div style="font-size:12px; color:#666;">{{ item.product.category?.name }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${{ item.unitPrice | number:'1.2-2' }}</td>
+              <td>
+                <div style="display:flex; align-items:center; gap:0; border:1px solid #ddd; border-radius:6px; overflow:hidden; width:fit-content;">
+                  <button (click)="updateQty(item.id, item.quantity - 1)" style="padding:4px 10px; border:none; background:#f5f5ed; cursor:pointer;">−</button>
+                  <span style="padding:4px 12px; font-weight:600;">{{ item.quantity }}</span>
+                  <button (click)="updateQty(item.id, item.quantity + 1)" style="padding:4px 10px; border:none; background:#f5f5ed; cursor:pointer;">+</button>
+                </div>
+              </td>
+              <td style="font-weight:600;">${{ (item.unitPrice * item.quantity) | number:'1.2-2' }}</td>
+              <td>
+                <button (click)="removeItem(item.id)" style="background:none; border:none; cursor:pointer; color:#ba1a1a;">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="padding:24px; position:sticky; top:20px;">
+        <h3 style="font-size:18px; font-weight:700; margin-bottom:20px;">Order Summary</h3>
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:14px;">
+          <span>Items ({{ cart!.items.length }})</span>
+          <span>${{ total | number:'1.2-2' }}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:14px;">
+          <span>Shipping</span><span style="color:#4b632e;">Free</span>
+        </div>
+        <div style="border-top:1px solid #eee; padding-top:16px; margin-bottom:20px; display:flex; justify-content:space-between; font-size:20px; font-weight:700;">
+          <span>Total</span><span style="color:#4b632e;">${{ total | number:'1.2-2' }}</span>
+        </div>
+        <button class="btn-primary-custom" style="width:100%;" (click)="checkout()" [disabled]="checkingOut">
+          {{ checkingOut ? 'Processing...' : 'Place Order' }}
+        </button>
+        <button class="btn-outline-custom" style="width:100%; margin-top:10px;" routerLink="/catalog">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
