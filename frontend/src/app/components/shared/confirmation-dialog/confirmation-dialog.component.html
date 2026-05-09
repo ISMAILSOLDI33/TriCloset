@@ -1,0 +1,28 @@
+<div class="modal-overlay" *ngIf="visible" (click)="onCancel()">
+  <div class="modal-box" (click)="$event.stopPropagation()" style="max-width:420px;">
+
+    <!-- Icon -->
+    <div class="dialog-icon" [ngClass]="'dialog-icon--' + type">
+      <span class="material-symbols-outlined">
+        {{ type === 'danger' ? 'delete_forever' : type === 'warning' ? 'warning' : 'info' }}
+      </span>
+    </div>
+
+    <!-- Title -->
+    <h2 class="dialog-title">{{ title }}</h2>
+
+    <!-- Message -->
+    <p class="dialog-message">{{ message }}</p>
+
+    <!-- Actions -->
+    <div class="dialog-actions">
+      <button class="dialog-btn dialog-btn--cancel" (click)="onCancel()">
+        {{ cancelText }}
+      </button>
+      <button class="dialog-btn" [ngClass]="'dialog-btn--' + type" (click)="onConfirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+
+  </div>
+</div>
