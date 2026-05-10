@@ -9,12 +9,18 @@
   (confirmed)="logout()">
 </app-confirmation-dialog>
 
-<!-- Sidebar -->
+<!-- ── Desktop Sidebar ── -->
 <nav class="sidebar">
   <div class="sidebar-header">
-    <h2>🛍️ E-Store</h2>
-    <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px;" *ngIf="user">
-      {{ user.firstName }} · {{ user.role }}
+    <div style="display:flex; align-items:center; gap:12px;">
+      <img src="assets/logo1.png" alt="TriCloset Logo"
+        style="width:44px; height:44px; object-fit:contain; border-radius:10px; background:white; padding:4px; flex-shrink:0;">
+      <div>
+        <h2 style="font-size:18px; font-weight:700; color:white; line-height:1.1; margin:0;">TriCloset</h2>
+        <p style="font-size:11px; color:rgba(255,255,255,0.55); margin:2px 0 0; line-height:1;">
+          {{ isAdmin ? 'Back-office Manager' : (user ? user.firstName : 'Welcome') }}
+        </p>
+      </div>
     </div>
   </div>
 
@@ -56,37 +62,45 @@
       </a>
     </ng-container>
 
-    <!-- Logout button uses confirmLogout instead of logout directly -->
     <button *ngIf="isLoggedIn" class="sidebar-item" (click)="confirmLogout()" style="color:#ffb4ab;">
       <span class="material-symbols-outlined">logout</span> Logout
     </button>
   </div>
 </nav>
 
-<!-- Mobile bottom nav -->
+<!-- ── Mobile Top Bar ── -->
+<header class="mobile-topbar">
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="assets/logo.png" alt="TriCloset Logo"
+      style="width:36px; height:36px; object-fit:contain; border-radius:8px; background:white; padding:3px;">
+    <span style="font-size:16px; font-weight:700; color:#1a1c18;">TriCloset</span>
+  </div>
+</header>
+
+<!-- ── Mobile Bottom Navigation ── -->
 <nav class="bottom-nav">
   <a class="bottom-nav-item" routerLink="/catalog" routerLinkActive="active">
-    <span class="material-symbols-outlined" style="font-size:22px">shopping_bag</span>
+    <span class="material-symbols-outlined" style="font-size:22px;">shopping_bag</span>
     <span>Catalog</span>
   </a>
   <a class="bottom-nav-item" routerLink="/cart" routerLinkActive="active" *ngIf="isLoggedIn">
-    <span class="material-symbols-outlined" style="font-size:22px">shopping_cart</span>
+    <span class="material-symbols-outlined" style="font-size:22px;">shopping_cart</span>
     <span>Cart</span>
   </a>
   <a class="bottom-nav-item" routerLink="/orders" routerLinkActive="active" *ngIf="isLoggedIn && !isAdmin">
-    <span class="material-symbols-outlined" style="font-size:22px">receipt_long</span>
+    <span class="material-symbols-outlined" style="font-size:22px;">receipt_long</span>
     <span>Orders</span>
   </a>
   <a class="bottom-nav-item" routerLink="/admin" routerLinkActive="active" *ngIf="isAdmin">
-    <span class="material-symbols-outlined" style="font-size:22px">dashboard</span>
+    <span class="material-symbols-outlined" style="font-size:22px;">dashboard</span>
     <span>Admin</span>
   </a>
   <a class="bottom-nav-item" routerLink="/login" *ngIf="!isLoggedIn">
-    <span class="material-symbols-outlined" style="font-size:22px">login</span>
+    <span class="material-symbols-outlined" style="font-size:22px;">login</span>
     <span>Login</span>
   </a>
   <button class="bottom-nav-item" (click)="confirmLogout()" *ngIf="isLoggedIn" style="color:#ba1a1a;">
-    <span class="material-symbols-outlined" style="font-size:22px">logout</span>
+    <span class="material-symbols-outlined" style="font-size:22px;">logout</span>
     <span>Logout</span>
   </button>
 </nav>
