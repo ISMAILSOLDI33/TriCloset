@@ -9,7 +9,13 @@ export class ReviewService {
 
   constructor(private http: HttpClient) {}
 
-  addReview(review: any): Observable<Review> {
+  addReview(review: {
+    productId: number;
+    userId: number;
+    authorName: string;
+    rating: number;
+    comment: string;
+  }): Observable<Review> {
     return this.http.post<Review>(this.base, review);
   }
 

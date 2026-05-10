@@ -11,13 +11,13 @@
 
 <!-- ── Desktop Sidebar ── -->
 <nav class="sidebar">
-  <div class="sidebar-header">
-    <div style="display:flex; align-items:center; gap:12px;">
+  <div class="sidebar-header" style="padding-left: 16px;height: 121px;padding-top: 16px;padding-right: 16px;">
+    <div style="display:flex; align-items:center; gap:8px;">
       <img src="assets/logo1.png" alt="TriCloset Logo"
-        style="width:44px; height:44px; object-fit:contain; border-radius:10px; background:white; padding:4px; flex-shrink:0;">
-      <div>
-        <h2 style="font-size:18px; font-weight:700; color:white; line-height:1.1; margin:0;">TriCloset</h2>
-        <p style="font-size:11px; color:rgba(255,255,255,0.55); margin:2px 0 0; line-height:1;">
+        style="width:100px; height:100px; object-fit:contain; border-radius:8px; background:none; padding:0; margin:0;">
+      <div style="line-height:1.2;">
+        <h2 style="font-size:18px; font-weight:700; color:white; margin:0; padding:0;">TriCloset</h2>
+        <p style="font-size:10px; color:rgba(255,255,255,0.55); margin:2px 0 0; padding:0;">
           {{ isAdmin ? 'Back-office Manager' : (user ? user.firstName : 'Welcome') }}
         </p>
       </div>
@@ -69,11 +69,11 @@
 </nav>
 
 <!-- ── Mobile Top Bar ── -->
-<header class="mobile-topbar">
-  <div style="display:flex; align-items:center; gap:10px;">
-    <img src="assets/logo.png" alt="TriCloset Logo"
-      style="width:36px; height:36px; object-fit:contain; border-radius:8px; background:white; padding:3px;">
-    <span style="font-size:16px; font-weight:700; color:#1a1c18;">TriCloset</span>
+<header class="mobile-topbar" style="padding-left: 12px;">
+  <div style="display:flex; align-items:center; gap:8px;">
+    <img src="assets/logo1.png" alt="TriCloset Logo"
+      style="width:64px; height:54px; object-fit:contain; border-radius:10px; background:white; padding:4px;">
+    <span style="font-size:18px; font-weight:700; color:#1a1c18;">TriCloset</span>
   </div>
 </header>
 

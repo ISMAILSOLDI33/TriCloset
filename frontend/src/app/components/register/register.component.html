@@ -1,34 +1,50 @@
-<div style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:#fafaf2; padding:20px;">
-  <div style="width:100%; max-width:420px;">
+<div style="min-height:100vh; display:flex; align-items:center; justify-content:center;
+            background:#fafaf2; padding:20px;">
+  <div style="width:100%; max-width:440px;">
+
+    <!-- Logo + Brand -->
     <div style="text-align:center; margin-bottom:32px;">
-      <div style="font-size:48px;">🛍️</div>
-      <h1 style="font-size:28px; font-weight:700;">Create Account</h1>
+      <img src="assets/logo1.png" alt="TriCloset"
+        style="width:100px; height:100px; object-fit:contain; margin:0 auto 12px; display:block;"
+        onerror="this.style.display='none'; document.getElementById('register-emoji').style.display='block';">
+      <div id="register-emoji" style="display:none; font-size:56px; margin-bottom:8px;">🛍️</div>
+      <h1 style="font-size:28px; font-weight:700; color:#1a1c18; margin:0 0 4px;">Create Account</h1>
+      <p style="color:#888; font-size:14px; margin:0;">Join TriCloset today</p>
     </div>
+
     <div class="card" style="padding:32px;">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
         <div>
           <label class="form-label-custom">First Name</label>
-          <input class="form-control-custom" [(ngModel)]="form.firstName" placeholder="John">
+          <input class="form-control-custom" [(ngModel)]="form.firstName" placeholder="John" style="margin-top:6px;">
         </div>
         <div>
           <label class="form-label-custom">Last Name</label>
-          <input class="form-control-custom" [(ngModel)]="form.lastName" placeholder="Doe">
+          <input class="form-control-custom" [(ngModel)]="form.lastName" placeholder="Doe" style="margin-top:6px;">
         </div>
       </div>
+
       <div style="margin-bottom:16px;">
         <label class="form-label-custom">Email</label>
-        <input class="form-control-custom" type="email" [(ngModel)]="form.email" placeholder="john@example.com">
+        <input class="form-control-custom" type="email" [(ngModel)]="form.email"
+          placeholder="john@example.com" style="margin-top:6px;">
       </div>
-      <div style="margin-bottom:24px;">
+
+      <div style="margin-bottom:28px;">
         <label class="form-label-custom">Password</label>
-        <input class="form-control-custom" type="password" [(ngModel)]="form.password" placeholder="Min 4 characters">
+        <input class="form-control-custom" type="password" [(ngModel)]="form.password"
+          placeholder="Min 4 characters" style="margin-top:6px;">
       </div>
-      <button class="btn-primary-custom" style="width:100%;" (click)="register()" [disabled]="loading">
+
+      <button class="btn-primary-custom" style="width:100%; padding:13px;" (click)="register()" [disabled]="loading">
         {{ loading ? 'Creating...' : 'Create Account' }}
       </button>
+
       <div style="text-align:center; margin-top:20px; font-size:14px; color:#666;">
-        Already have an account? <a routerLink="/login" style="color:#4b632e; font-weight:600;">Login</a>
+        Already have an account?
+        <a routerLink="/login" style="color:#4b632e; font-weight:600; text-decoration:none;">Login</a>
       </div>
     </div>
+
   </div>
 </div>
